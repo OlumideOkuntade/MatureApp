@@ -16,18 +16,24 @@
       <div>
         <x-error name="radio" />
         <input type="radio" name="radio" class="mb-2" value ="yes"
-        {{old('radio') == "yes" ? 'checked': ''}}> Yes
+          {{old('radio') == "yes" ? 'checked': ''}}
+        > Yes
       </div>
       <div>
         <input type="radio" name="radio" class="mb-5" value="no"
-        {{old('radio') == "no" ? 'checked': ''}}> No
+          {{old('radio') == "no" ? 'checked': ''}}
+        > No
       </div>
-      <button name="btn"class="btn btn-dark col-12 round-5 mb-2">Create</button>
+      <button name="btn"class="btn btn-dark col-12 round-5 mb-2">
+        Create
+      </button>
     </form> 
 
     <div class="mt-5 mb-5">
       <p>Already have an account?</p>
-      <button class="btn btn-outline-dark col-12 round-5"><a href="/login">Sign in</a></button>
+      <button class="btn btn-dark col-12 round-5">
+        <a href="/login" style="color:white">Sign in</a>
+      </button>
     </div>
   </div>
 </div> 

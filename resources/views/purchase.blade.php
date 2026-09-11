@@ -15,7 +15,7 @@
                               {{ "out of stock"}}
                         @endif
                 </p>
-                <form action ="{{route('product.store')}}" method="post">
+                  <form action ="{{route('product.store')}}" method="post">
                         @csrf
                         <div class="mb-4">
                         <select class="form-select noround border-dark" name="size">
@@ -29,12 +29,12 @@
                         <input type="hidden"name="price" value="{{$product->price}}">
                         </div>
                         <div class="mb-3 d-flex justify-content-between">
-                              <input type="number" min='1' name="qty" class="col-4 rounded text-center" >
+                              <input type="number" min='1' name="qty" class="col-1 rounded text-center" >
                         </div>
                         <div>
                               <button class="btn btn-dark col-12 rounded-7 col-12 mb-4">Add to Cart</button>
                         </div>
-                </form>
+                  </form>
             </div>
  
       </div>

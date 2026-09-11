@@ -1,4 +1,3 @@
-
 <x-layout :name="auth()->user()->customer->first_name" :count="$count">
         <x-modal :cartitem="$cartItem" :total="$total"/>
 
@@ -52,32 +51,10 @@
                         <button class="btn btn-dark float-start mt-4 mx-5" id="2fa"><a href="/2fa/setup" style="color:white;text-decoration:none">Setup 2FA </a></button>
                         @endif
                     </div>
-                    <div class="tab-pane" id="settings" role="tabpanel" aria-labelledby="settings-tab" tabindex="0">...</div>
+                    <div class="tab-pane" id="settings" role="tabpanel" aria-labelledby="settings-tab" tabindex="0"></div>
                 </div>
-            
-                
-               
             </div>
-        
         </div>
- <!-- start card -->
-        {{-- <div class="row ms-5 me-5 card_container">
-            @foreach($products as $product)
-                <div class="col-md-3 mt-3 ">
-                    <div class="card">
-                        <img src={{$product->getFirstMediaUrl('default')}} class="img-fluid rounded" style="width:350px; height:350px;" alt="responsive image">
-                        <div class="card-body ">
-                            <p class="fs-6 fw-bold">{{$product->name}}</p>
-                            <div class="d-flex justify-content-between align-items-start">
-                                <p class="fs-5 fw-bold lh-1 "> {{'₦'.number_format($product->price)}}</p>
-                                <button class="btn btn-success round"><a href={{route('product.purchase',['product'=> $product->id])}}>Quick Buy</a></button>   
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endforeach  
-        </div> --}}
-    <!-- end start card -->
 </x-layout>
 
 
