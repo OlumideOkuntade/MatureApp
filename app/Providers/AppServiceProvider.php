@@ -26,7 +26,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-       //
+        // Event::listen(
+        //     ReturnsInvoiceConfirmed::class,
+        //     SendReturnsInvoiceConfirmedNotification::class
+        // );
       
     }
 }

@@ -16,13 +16,12 @@ class UserMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if(!auth()->check()){
-            return redirect('login');
+        $user = $request->user();
+
+        if (! $user) {
+            return redirect()->route('login');
         }
-        if(auth()->user()->role === "customer"){
-            return $next($request);
-        }else{
-            return redirect('login');
-        }   
+
+        return $next($request); 
     }
 }

@@ -19,13 +19,12 @@ class ResetUserPassword
      *
      * @return void
      */
-    public $user;
+    // public $user;
 
-    public function __construct(User $user)
-    {
-        //you use a constructor in an event class to pass data into the event when it's dispatched.
-        $this->user = $user;
-    }
+    public function __construct(
+        public User $user
+    ) {}
+
 
     /**
      * Get the channels the event should broadcast on.

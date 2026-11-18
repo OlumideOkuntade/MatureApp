@@ -6,32 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="/bootstrap/css/bootstrap.css">
     <link rel="stylesheet" type="text/css" href="/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
     <title>MaturedfashionStores</title>
     <style>
-        #nav_head span{
-            color:white;
-            width:20px;
-            text-align:center;
-            font-weight:bold;
-            background-color:red;
-            border-radius:50%;
-            font-size:15px;
-            margin-left:-28px;
-            display:block;
-            margin-top:25px;
+        sidebar {
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            height: 100vh;
+            width: 200px;
+            background-color: #f1f1f1;
         }
-        .modal button a {
+        .sidebar-inner {
+            position: sticky;
+            top: 10px;           /* links stay visible while scrolling */
+            padding-top: 10px;
+        }
+        .nav-item a{
             text-decoration:none;
-            color:white;
+            color:black;
+            padding: 10px 20px;
+        }
+        main {
+            min-width: 0;   /* no margin-left / width needed anymore */
+        }
+
+        /* product cards */
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;   /* crops instead of stretching */
+        }
+        .product-card {
+            transition: transform .2s, box-shadow .2s;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
         }
     </style>
 </head>
 
 <body>
     <div class="container-fluid">
-        <!-- navigation -->
-          <div class="row">
+        <div class="row">
             <div class="col-md-12">
                 <nav class="navbar navbar-expand-lg " id='nav_head'>
                     <div class="container-fluid ">
@@ -62,14 +79,47 @@
             </div>
         </div>
 
-        
-        {{$slot}}                     
+        <div class="d-flex">
+            <sidebar>
+                <div class="sidebar-inner">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/dashboard">
+                                <span data-feather="home"></span>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/shop">
+                                <span data-feather="users"></span>
+                                Shop 
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/authenticate">
+                                <span data-feather="users"></span>
+                                Authentication
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/video">
+                                <span data-feather="users"></span>
+                                Settings
+                            </a>
+                        </li>
+                    </ul> 
+                </div>
+            </sidebar>
+
+            <main class="flex-grow-1 p-3">
+                {{$slot}}  
+
+            </main>
+        </div>               
     
 
-
-
         <footer>
-            <div class="row mt-5 ms-5 me-5 footer_container" >
+            <div class="row ms-5 me-5 footer_container" >
             
                     <div class="col-md-2 mt-4">
                         <h6>Customer services</h6>
@@ -133,3 +183,81 @@
     <script src="js/jquery.js"></script>
 </body>
 </html>
+
+
+ {{-- <ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="/admin/dashboard">
+            <span data-feather="home"></span>
+            Dashboard
+        </a>
+    </li>
+    @if(auth()->user()->can('manage_customers'))
+        <li class="nav-item">
+            <a class="nav-link" href="/all_orders">
+                <span data-feather="file"></span>
+                Orders
+            </a>
+        </li>
+    @endif
+    @if(auth()->user()->can('manage_products'))
+        <li class="nav-item">
+            <a class="nav-link" href={{route('all_products')}}>
+                <span data-feather="shopping-cart"></span>
+                Products
+            </a>
+        </li>
+    @endif
+    @if(auth()->user()->can('manage_customers'))
+        <li class="nav-item">
+            <a class="nav-link" href="/all_customers">
+                <span data-feather="users"></span>
+                Customers
+            </a>
+        </li>
+    @endif
+    @if(auth()->user()->can('manage_products'))
+        <li class="nav-item">
+            <a class="nav-link" href="/category">
+                <span data-feather="users"></span>
+                Category
+            </a>
+        </li>
+    @endif
+    @if(auth()->user()->can('manage_users'))
+        <li class="nav-item">
+            <a class="nav-link" href="/all_roles">
+                <span data-feather="users"></span>
+                Roles
+            </a>
+        </li>
+    @endif
+    @if(auth()->user()->can('manage_users'))
+        <li class="nav-item">
+            <a class="nav-link" href="/users_roles">
+                <span data-feather="users"></span>
+                Users
+            </a>
+        </li>
+    @endif
+    <li class="nav-item">
+        <a class="nav-link" href="/upload/file">
+            <span data-feather="users"></span>
+            Uploads
+        </a>
+    </li>
+    @if(auth()->user()->can('manage_users'))
+        <li class="nav-item">
+            <a class="nav-link" href="/admin_log">
+                <span data-feather="users"></span>
+                Activity Log
+            </a>
+        </li>
+    @endif
+    <li class="nav-item">
+        <a class="nav-link" href="/video">
+            <span data-feather="users"></span>
+            Video
+        </a>
+    </li>
+</ul> --}}

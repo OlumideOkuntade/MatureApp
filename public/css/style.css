@@ -1,25 +1,28 @@
 body{
-    /* border: 1px red solid; */
-    min-height: 800px;
+    min-height: 500px;
 }
 
-/* navigation */
-#nav_head{ background-color:#0a0908}
-#nav_head a {color:white;}
-.nav_form a{
+#navbar{
+    background-color:black;
+    position: fixed;
+    top: 0;
+    left: 12px;
+    width: 98%;
+    z-index: 1030; 
+}   
+
+#navbar a{
+    color:white;
     text-decoration: none;
-    margin:10px;
 }
 
- /* 1st section */
+/* 1st section */
 .header_container{
     background-image:url("../images/realbg.jpg");
-    min-height: 200px;
+    min-height: 700px;
     width:100%;
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: contain;
-    
 }
 .overlay{
     background-color:rgba(0,0,0,0.7);
@@ -50,13 +53,11 @@ body{
 }
 
  /* footer section  */
- footer{
-    /* border: 1px red solid;  */
-    min-height: 200px;
-    background-color:#0a0908;  
-}
 
-.footer_container-margin{ margin-top :10px} 
+.footer_container{ 
+    margin-top :10px;
+    background-color:#0a0908; 
+} 
 
 .footer_container h6 , h5{
     color:white;
@@ -83,12 +84,6 @@ body{
    color:white; 
  }   
 
-
-
-
-
-
-
  /* login..html */
  .login a{
     text-decoration: none;
@@ -98,12 +93,56 @@ body{
     color:black
  }
  
-
-
-
 /* register..html */
 
  .register a{
     text-decoration: none;
     color:black;
   }
+
+
+  /* admin */
+
+  /* navigation */
+#nav_head{ background-color:#0a0908}
+#nav_head a { color:white; text-decoration: none;}
+.nav_form a{
+    text-decoration: none;
+    margin:10px;
+}
+
+ /* 1st section */
+
+ /* footer section  */
+ footer{
+    /* border: 1px red solid; */
+    min-height: 200px;
+    background-color:#0a0908;  
+}
+
+.footer_container-margin{  margin-top :10px} 
+
+.footer_container h6 , h5{
+    color:white;
+    margin-left:30px;
+    font-weight: bold;
+    /* margin-top:0px; */
+} 
+ 
+.footer_container ul li {
+    list-style-type: none;
+    padding-top: 10px;      
+ }   
+ 
+.footer_container ul li a , p{
+   text-decoration: none;
+   color: gray;
+}  
+.footer_container a{
+
+    text-decoration: none;
+    color: gray;
+ } 
+.footer_container ul li a:hover{
+   color:white; 
+ }   

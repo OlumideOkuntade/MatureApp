@@ -2,7 +2,7 @@
 
 namespace App\Listeners;
 
-use App\Events\ResetUserPassword;
+use App\Events\ResetUserPassword as ResetUserPasswordEvent;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 
@@ -25,9 +25,10 @@ class SetPasswordToLastName
      * @return void
      */
     //the $event has the data from the event
-    public function handle(ResetUserPassword $event)
+    public function handle(ResetUserPasswordEvent $event)
     {
         $user = $event->user;
+
         $user->update([
             'password' => bcrypt($user->customer->last_name),
             'verified_at'=> 'null'

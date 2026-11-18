@@ -26,6 +26,28 @@
             text-decoration:none;
             color:white;
         }
+
+        sidebar {
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            height: 100vh;
+            width: 200px;
+            background-color: #f1f1f1;
+        }
+        .sidebar-inner {
+            position: sticky;
+            top: 10px;           /* links stay visible while scrolling */
+            padding-top: 10px;
+        }
+        .nav-item a{
+            text-decoration:none;
+            color:black;
+            padding: 10px 20px;
+        }
+        main {
+            min-width: 0;   /* no margin-left / width needed anymore */
+        }
     </style>
 </head>
 
@@ -55,10 +77,10 @@
                 </nav>
             </div>
         </div>
-        <div class="row">
-            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-                <div class="position-sticky pt-3">
-                  
+        
+        <div class="d-flex">
+            <sidebar>
+                <div class="sidebar-inner">
                     <ul class="nav flex-column">
                         <li class="nav-item">
                             <a class="nav-link active" aria-current="page" href="/admin/dashboard">
@@ -136,11 +158,13 @@
                         </li>
                     </ul> 
                 </div>
-            </nav>
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-                {{ $slot }}
+            </sidebar>
+
+            <main class="flex-grow-1 p-3">
+                {{$slot}}  
+
             </main>
-        </div>
+        </div> 
 
         
 
